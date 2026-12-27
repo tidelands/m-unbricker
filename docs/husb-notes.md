@@ -15,7 +15,7 @@ Target: JieLi mask ROM in download mode (MSC bulk-only, VID 4C4A PID 8057, FS).
   / `usb_phy.c:line`.
 - `otg.c.o` and `clock.c.o` from the same `cpu.a`, also run through `llvm-dis` .
 - SDK sources: `SDK/` = the JieLi AC79 SDK (fw-AC79_AIoT_SDK, Apache-2.0).
-- Device-mode driver: `fm1_usb.h`, `usb.c` = felucca-bsp's `chip/` in [fm1-base](https://github.com/charlesvestal/fm1-base) (MPL-2.0).
+- Device-mode driver: `fm1_usb.h`, `usb.c` = felucca-bsp's `chip/` in [fm1-base](https://github.com/tidelands/fm1-base) (MPL-2.0).
 - **INFERRED** = not read in any of these. It comes from MUSB convention or from reasoning, and
   should be checked on hardware.
 

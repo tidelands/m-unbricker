@@ -18,7 +18,7 @@ RS=$(cd "${2:-${PI32V2_RUST:-$ROOT/pi32v2-rust}}" && pwd)
 	echo "$RS is not the pi32v2 Rust compiler 1.100.0-1, which web/assets/ are built with"; exit 1; }
 MB=$ROOT/build/m-bootloader
 if [ ! -d "$MB" ]; then
-	git clone -q --depth 1 --branch v3.0 https://github.com/jvitkauskas/m-bootloader "$MB"
+	git clone -q --depth 1 --branch v3.0 https://github.com/tidelands/m-bootloader "$MB"
 fi
 test "$(git -C "$MB" rev-parse HEAD)" = cd3eecfba1e15511576d94877f7abb7780cced60 || {
 	echo "build/m-bootloader is not v3.0 (cd3eecf), perhaps the 2.4 one of an earlier build:" \
