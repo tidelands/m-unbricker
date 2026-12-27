@@ -11,7 +11,7 @@ for the unit it identified. (An `app.bin` next to a `boot.bin` would be written 
 
 | Range | Contents |
 |---|---|
-| `0x00000`-`0x03FFF` | `fm1/boot.bin`: [m-bootloader](https://github.com/jvitkauskas/m-bootloader) 3.0-cd3eecf for the FM-1, installed the way [M-Flasher](https://github.com/jvitkauskas/m-flasher) installs it |
+| `0x00000`-`0x03FFF` | `fm1/boot.bin`: [m-bootloader](https://github.com/tidelands/m-bootloader) 3.0-cd3eecf for the FM-1, installed the way [M-Flasher](https://github.com/tidelands/m-flasher) installs it |
 | `0x04000`-`0xFEFFF` | erased: the old firmware and whatever it left (presets, settings, data) |
 | `0xFF000`-`0xFFFFF` | never written (key_mac: factory Bluetooth address, where present) |
 
@@ -34,7 +34,7 @@ The same hardware under three names: one image for all, the Pro's.
 Each boot area is the 2.3 one M-Flasher left on a real unit (an FM-1, an SMK-37 Pro; from
 [cardputer-synth-rescue](https://github.com/jvitkauskas/cardputer-synth-rescue)'s `rescue/`), with its bootloader
 replaced by the `fm1-uboot.boot` / `smk37-uboot.boot` of the
-[m-bootloader v3.0 release](https://github.com/jvitkauskas/m-bootloader/releases/tag/v3.0) (checked against its
+[m-bootloader v3.0 release](https://github.com/tidelands/m-bootloader/releases/tag/v3.0) (checked against its
 SHA256SUMS) through M-Flasher 0.12.1's own `build_short_boot_area()` (`src/formats.rs`), which also passes
 `check_boot_area()`. The same step with the v2.3 release's files gives back the 2.3 boot areas byte for byte.
 

@@ -16,7 +16,7 @@ Edge on a computer, Chrome on Android, or the MIDIWeb app on an iPhone or iPad.
    m-bootloader's small RAM stage on it through the firmware's own update route (the firmware and
    its settings stay); a unit with m-bootloader can use its MIDI mode instead. Then it sends
    M-Unbricker, a RAM app (m-bootloader's
-   [RAM app format](https://github.com/jvitkauskas/m-bootloader/blob/main/docs/SPEC.md)), which the
+   [RAM app format](https://github.com/tidelands/m-bootloader/blob/main/docs/SPEC.md)), which the
    unit loads into memory and runs.
 2. M-Unbricker takes over the working unit's USB-C port and its screen, and guides the user.
 3. With the cable moved to the broken unit and that unit switched on, it sends the JieLi
@@ -42,10 +42,10 @@ Baud Girl SMK-37+VA 102, Erik37 1.2, Snoop37 2.7.2 and Melodee 1.4.5.
 
 ## Build
 
-M-Unbricker is Rust, on [m-bootloader](https://github.com/jvitkauskas/m-bootloader)'s Rust crate (`mboot`) for the
+M-Unbricker is Rust, on [m-bootloader](https://github.com/tidelands/m-bootloader)'s Rust crate (`mboot`) for the
 chip's common drivers, which comes in as the `m-bootloader` submodule. You need:
-- the [pi32v2 LLVM toolchain](https://github.com/jvitkauskas/pi32v2-llvm), release `pi32v2-23.1.6-2`;
-- the [pi32v2 Rust compiler](https://github.com/jvitkauskas/pi32v2-rust), release `pi32v2-1.100.0-1`, built on that
+- the [pi32v2 LLVM toolchain](https://github.com/tidelands/pi32v2-llvm), release `pi32v2-23.1.6-2`;
+- the [pi32v2 Rust compiler](https://github.com/tidelands/pi32v2-rust), release `pi32v2-1.100.0-1`, built on that
   LLVM, as the linker makes the code from its bitcode;
 - `cargo` and a recent `rustc` for the computer: the build makes Rust's `core` once with cargo, and the preview and
   the tests run on the computer;
@@ -54,12 +54,12 @@ chip's common drivers, which comes in as the `m-bootloader` submodule. You need:
 On Linux x86-64:
 
 ```sh
-git clone --recurse-submodules https://github.com/jvitkauskas/m-unbricker
+git clone --recurse-submodules https://github.com/tidelands/m-unbricker
 cd m-unbricker
-curl -fLo toolchain.tar.xz https://github.com/jvitkauskas/pi32v2-llvm/releases/download/pi32v2-23.1.6-2/pi32v2-llvm-23.1.6-2-linux-x64.tar.xz
+curl -fLo toolchain.tar.xz https://github.com/tidelands/pi32v2-llvm/releases/download/pi32v2-23.1.6-2/pi32v2-llvm-23.1.6-2-linux-x64.tar.xz
 echo 'b9aa6878a3e9863d54f7dea96ec5dd2e4f438b02a1503f7b042fa601bb5e4c22  toolchain.tar.xz' | sha256sum -c
 mkdir toolchain && tar -xJf toolchain.tar.xz -C toolchain --strip-components=1
-curl -fLo pi32v2-rust.tar.xz https://github.com/jvitkauskas/pi32v2-rust/releases/download/pi32v2-1.100.0-1/pi32v2-rust-1.100.0-1-linux-x64.tar.xz
+curl -fLo pi32v2-rust.tar.xz https://github.com/tidelands/pi32v2-rust/releases/download/pi32v2-1.100.0-1/pi32v2-rust-1.100.0-1-linux-x64.tar.xz
 echo 'efc89e3cd13b38a22d6698b3d965c0a754bda31c0299afc9b4d73f0a73595690  pi32v2-rust.tar.xz' | sha256sum -c
 mkdir pi32v2-rust && tar -xJf pi32v2-rust.tar.xz -C pi32v2-rust --strip-components=1
 make
@@ -91,7 +91,7 @@ Other targets:
 
 ## Running it without the page
 
-From a computer with [M-Flasher](https://github.com/jvitkauskas/m-flasher): put the working unit in
+From a computer with [M-Flasher](https://github.com/tidelands/m-flasher): put the working unit in
 download mode (`m-flasher download-mode`), then
 
 ```sh
